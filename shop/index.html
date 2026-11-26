@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Noir — Luxury, Curated.</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span><div class="grain"></div></div>
+<div id="loader"><div class="loader-ring"></div><div class="loader-word">Velvet Noir</div></div>
+
+<nav class="navbar">
+  <div class="brand"><span class="dot"></span><b>VELVET NOIR</b></div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="index.html#shop">Shop</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="userEmailTag" style="font-size:12.5px; color:var(--bone-dim);"></span>
+    <a href="cart.html" class="icon-btn" title="Cart">
+      🛍️<span class="cart-badge">0</span>
+    </a>
+    <button class="icon-btn logout-btn" title="Logout">⏻</button>
+    <div class="hamburger icon-btn">☰</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div data-aos="fade-right">
+      <div class="eyebrow">The 2026 Collection</div>
+      <h1>Objects worth <em>owning</em>,<br>curated with care.</h1>
+      <p class="lead">A quiet, considered edit of pieces built to last — sourced, shot and shipped by people who care about the details as much as you do.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-glow">Explore Collection →</a>
+        <a href="#about" class="btn btn-ghost">Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statCount">—</b><span>PRODUCTS LIVE</span></div>
+        <div><b>COD</b><span>PAY ON DELIVERY</span></div>
+        <div><b>24H</b><span>DISPATCH TIME</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" data-aos="fade-left">
+      <div class="float-card c1" id="heroImg1"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt=""></div>
+      <div class="float-card c2"><b>4.9★</b><span>Customer Rating</span></div>
+      <div class="float-card c3"><b>1.2k+</b><span>Happy Buyers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <div class="eyebrow" style="justify-content:center;">The Edit</div>
+      <h2>Shop the Collection</h2>
+      <p>Every piece hand-picked and added by our curators — new arrivals land here first.</p>
+    </div>
+
+    <div class="filters-bar" id="filterBar" data-aos="fade-up">
+      <button class="chip active" data-cat="all">All</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- products injected here -->
+    </div>
+
+    <div class="empty-state hidden" id="emptyState">
+      <h3>No products yet</h3>
+      <p>Check back soon — new arrivals are on the way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:var(--charcoal);">
+  <div class="container" style="text-align:center; max-width:700px;">
+    <div class="eyebrow" style="justify-content:center;">Why Velvet Noir</div>
+    <h2 style="margin-bottom:18px;">Slow shopping, done properly.</h2>
+    <p style="color:var(--bone-dim); line-height:1.8;">No dark patterns, no countdown timers. Just well-made things, honest photography, and cash on delivery so you only pay once it's in your hands.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:14px;"><span class="dot"></span><b>VELVET NOIR</b></div>
+      <p style="color:var(--bone-dim); font-size:13.5px; line-height:1.7; max-width:280px;">A curated commerce experience — built with Firebase & Cloudinary.</p>
+    </div>
+    <div><h4>Shop</h4><a href="#shop">All Products</a><a href="cart.html">Cart</a></div>
+    <div><h4>Account</h4><a href="login.html">Sign In</a></div>
+    <div><h4>Support</h4><a href="#">Contact</a><a href="#">Returns</a></div>
+  </div>
+  <div class="foot-bottom">© 2026 Velvet Noir. Crafted with care.</div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/ui.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

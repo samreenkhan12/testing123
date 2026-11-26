@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Velvet Noir</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span><div class="grain"></div></div>
+<div id="loader"><div class="loader-ring"></div><div class="loader-word">Velvet Noir</div></div>
+
+<nav class="navbar">
+  <div class="brand"><span class="dot"></span><b>VELVET NOIR</b></div>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li></ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="icon-btn" title="Cart">🛍️<span class="cart-badge">0</span></a>
+    <button class="icon-btn logout-btn" title="Logout">⏻</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div style="padding-top:130px; max-width:640px; margin:0 auto;" id="checkoutArea">
+
+    <div id="formStep">
+      <div class="eyebrow">Step 2 of 2</div>
+      <h1 class="serif" style="font-size:34px; margin-bottom:8px;">Delivery Details</h1>
+      <p style="color:var(--bone-dim); margin-bottom:34px;">We just need a few details to get your order to you. Payment is Cash on Delivery.</p>
+
+      <div class="auth-card" style="max-width:100%; padding:32px;">
+        <div id="checkoutMsg" class="form-msg"></div>
+        <form id="checkoutForm">
+          <div class="two-col">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" id="cName" required placeholder="Jane Doe">
+            </div>
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="tel" id="cPhone" required placeholder="+1 555 000 0000">
+            </div>
+          </div>
+          <div class="field">
+            <label>Delivery Address</label>
+            <textarea id="cAddress" required placeholder="Street, Apartment, Landmark"></textarea>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label>City</label>
+              <input type="text" id="cCity" required placeholder="Karachi">
+            </div>
+            <div class="field">
+              <label>Postal Code</label>
+              <input type="text" id="cZip" placeholder="Optional">
+            </div>
+          </div>
+
+          <div style="padding:16px 18px; border-radius:14px; background:rgba(212,175,55,.08); border:1px solid rgba(212,175,55,.25); display:flex; align-items:center; gap:12px; margin:24px 0;">
+            <span style="font-size:22px;">💵</span>
+            <div>
+              <b style="font-size:14px;">Cash on Delivery</b>
+              <div style="font-size:12.5px; color:var(--bone-dim);">Pay in cash when your order arrives. No other payment method needed.</div>
+            </div>
+          </div>
+
+          <div class="summary-row total" style="border:none; padding:0; margin-bottom:22px;">
+            <span>Order Total</span><span id="checkoutTotal">$0.00</span>
+          </div>
+
+          <button type="submit" class="btn btn-glow btn-block" id="placeOrderBtn">Place Order (Cash on Delivery)</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="successStep" class="hidden center" style="padding:60px 0;">
+      <div style="font-size:64px;">🎉</div>
+      <h2 class="serif" style="margin:20px 0 10px;">Order Placed!</h2>
+      <p style="color:var(--bone-dim); max-width:420px; margin:0 auto 10px;">Thank you! Your order <b id="orderIdTag" style="color:var(--gold-soft);"></b> has been placed. Our team will contact you shortly to confirm delivery.</p>
+      <p style="color:var(--bone-dim); font-size:13px;">Payment method: Cash on Delivery</p>
+      <a href="index.html" class="btn btn-glow mt-20">Continue Shopping</a>
+    </div>
+
+  </div>
+</div>
+
+<footer><div class="foot-bottom">© 2026 Velvet Noir. Crafted with care.</div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

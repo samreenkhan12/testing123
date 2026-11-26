@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Velvet Noir</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span><div class="grain"></div></div>
+<div id="loader"><div class="loader-ring"></div><div class="loader-word">Admin Panel</div></div>
+
+<div class="admin-shell">
+  <aside class="admin-side">
+    <div class="brand"><span class="dot"></span><b>VELVET NOIR</b></div>
+    <nav class="admin-nav">
+      <a href="#" class="tab-link active" data-tab="dashboard">📊 Dashboard</a>
+      <a href="#" class="tab-link" data-tab="products">🛍️ Products</a>
+      <a href="#" class="tab-link" data-tab="orders">📦 Orders</a>
+      <a href="#" class="logout-btn" style="margin-top:30px; color:#f87171;">⏻ Logout</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-head">
+      <div>
+        <div class="eyebrow">Admin Panel</div>
+        <h1 class="serif" style="font-size:30px;" id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="flex gap-10">
+        <span id="adminEmailTag" style="font-size:13px; color:var(--bone-dim); align-self:center;"></span>
+        <button class="btn btn-glow" id="addProductBtn">+ Add Product</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-icon">🛍️</div><b id="statProducts">0</b><span>Total Products</span></div>
+        <div class="stat-card"><div class="stat-icon">📦</div><b id="statOrders">0</b><span>Total Orders</span></div>
+        <div class="stat-card"><div class="stat-icon">💰</div><b id="statRevenue">$0</b><span>Revenue (COD)</span></div>
+        <div class="stat-card"><div class="stat-icon">⚠️</div><b id="statLowStock">0</b><span>Out of Stock</span></div>
+      </div>
+      <div class="admin-table-wrap">
+        <table>
+          <thead><tr><th>Recent Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="recentOrdersBody"><tr><td colspan="5" style="text-align:center; padding:30px; color:var(--bone-dim);">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="tab-products" class="hidden">
+      <div class="admin-table-wrap">
+        <table>
+          <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+          <tbody id="productsBody"><tr><td colspan="6" style="text-align:center; padding:30px; color:var(--bone-dim);">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="tab-orders" class="hidden">
+      <div class="admin-table-wrap">
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="ordersBody"><tr><td colspan="6" style="text-align:center; padding:30px; color:var(--bone-dim);">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ADD/EDIT PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Product</h3>
+      <button class="modal-close" id="closeModalBtn">✕</button>
+    </div>
+    <form id="productForm">
+      <input type="hidden" id="editProductId">
+      <div class="field">
+        <label>Product Name</label>
+        <input type="text" id="pName" required placeholder="e.g. Velvet Wool Coat">
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label>Price ($)</label>
+          <input type="number" id="pPrice" step="0.01" min="0" required placeholder="0.00">
+        </div>
+        <div class="field">
+          <label>Stock Quantity</label>
+          <input type="number" id="pStock" min="0" required placeholder="0">
+        </div>
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <input type="text" id="pCategory" placeholder="e.g. Outerwear">
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea id="pDesc" placeholder="Full product details shown to customers…"></textarea>
+      </div>
+      <div class="field">
+        <label>Product Images</label>
+        <div class="upload-zone" id="uploadZone">
+          <span id="uploadZoneText">📷 Click or drag images here to upload</span>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          <div class="upload-bar hidden" id="uploadBar"><div id="uploadBarFill"></div></div>
+        </div>
+        <div class="upload-preview" id="uploadPreview"></div>
+      </div>
+      <button type="submit" class="btn btn-glow btn-block mt-20" id="saveProductBtn">Save Product</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

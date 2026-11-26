@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Velvet Noir</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span><div class="grain"></div></div>
+
+<div id="loader"><div class="loader-ring"></div><div class="loader-word">Velvet Noir</div></div>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand"><span class="dot"></span><b>VELVET NOIR</b></div>
+    <p class="auth-sub" id="authSubtitle">Sign in to continue your shopping</p>
+
+    <div id="formMsg" class="form-msg"></div>
+
+    <form id="authForm">
+      <div class="field signup-only hidden">
+        <label>Full Name</label>
+        <input type="text" id="nameInput" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="emailInput" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="passInput" placeholder="••••••••" required minlength="6">
+      </div>
+      <button type="submit" class="btn btn-glow btn-block" id="submitBtn">Sign In</button>
+    </form>
+
+    <div class="auth-toggle">
+      <span id="toggleText">Don't have an account?</span>
+      <button id="toggleModeBtn">Create one</button>
+    </div>
+
+    <p class="auth-toggle" style="margin-top:8px; font-size:12px; opacity:.6;">
+      Admin? Just sign in with your admin email — you'll be taken to the Admin Panel automatically.
+    </p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/ui.js"></script>
+<script>
+let mode = "login"; // or "signup"
+const form = document.getElementById("authForm");
+const msg = document.getElementById("formMsg");
+const submitBtn = document.getElementById("submitBtn");
+const toggleBtn = document.getElementById("toggleModeBtn");
+const toggleText = document.getElementById("toggleText");
+const subtitle = document.getElementById("authSubtitle");
+const signupOnly = document.querySelectorAll(".signup-only");
+
+toggleBtn.addEventListener("click", ()=>{
+  mode = mode === "login" ? "signup" : "login";
+  const isSignup = mode === "signup";
+  signupOnly.forEach(el=> el.classList.toggle("hidden", !isSignup));
+  submitBtn.textContent = isSignup ? "Create Account" : "Sign In";
+  subtitle.textContent = isSignup ? "Create an account to start shopping" : "Sign in to continue your shopping";
+  toggleText.textContent = isSignup ? "Already have an account?" : "Don't have an account?";
+  toggleBtn.textContent = isSignup ? "Sign in" : "Create one";
+  showMsg("", "");
+});
+
+function showMsg(text, type){
+  if(!text){ msg.className = "form-msg"; return; }
+  msg.textContent = text;
+  msg.className = `form-msg show ${type}`;
+}
+
+function redirectByRole(email){
+  window.location.href = isAdminEmail(email) ? "admin.html" : "index.html";
+}
+
+// if already logged in, skip login page
+auth.onAuthStateChanged((user)=>{
+  if(user) redirectByRole(user.email);
+});
+
+form.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const email = document.getElementById("emailInput").value.trim();
+  const pass = document.getElementById("passInput").value;
+  const name = document.getElementById("nameInput").value.trim();
+  submitBtn.disabled = true;
+  showMsg("", "");
+
+  try{
+    if(mode === "signup"){
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      if(name) await cred.user.updateProfile({ displayName: name });
+      await db.collection("users").doc(cred.user.uid).set({
+        name: name || "", email, role: isAdminEmail(email) ? "admin" : "user",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      showMsg("Account created! Redirecting…", "ok");
+    } else {
+      await auth.signInWithEmailAndPassword(email, pass);
+      showMsg("Welcome back! Redirecting…", "ok");
+    }
+    setTimeout(()=> redirectByRole(email), 500);
+  }catch(err){
+    showMsg(friendlyError(err.code) , "err");
+    submitBtn.disabled = false;
+  }
+});
+
+function friendlyError(code){
+  const map = {
+    "auth/email-already-in-use":"That email is already registered. Try signing in instead.",
+    "auth/invalid-email":"Please enter a valid email address.",
+    "auth/weak-password":"Password should be at least 6 characters.",
+    "auth/user-not-found":"No account found with that email.",
+    "auth/wrong-password":"Incorrect password. Please try again.",
+    "auth/invalid-credential":"Incorrect email or password.",
+  };
+  return map[code] || "Something went wrong. Please try again.";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details — Velvet Noir</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span><div class="grain"></div></div>
+<div id="loader"><div class="loader-ring"></div><div class="loader-word">Velvet Noir</div></div>
+
+<nav class="navbar">
+  <div class="brand"><span class="dot"></span><b>VELVET NOIR</b></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#shop">Shop</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="icon-btn" title="Cart">🛍️<span class="cart-badge">0</span></a>
+    <button class="icon-btn logout-btn" title="Logout">⏻</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="pd-grid" id="pdWrap">
+    <div class="center" style="grid-column:1/-1; padding:80px 0; color:var(--bone-dim);">Loading product…</div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-bottom">© 2026 Velvet Noir. Crafted with care.</div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/ui.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
